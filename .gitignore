@@ -1,0 +1,29 @@
+# 签名私钥 —— 绝对不要提交/外传
+#
+# keys/ota_signing_key.pem 是给固件签名的私钥。谁拿到它，谁就能签出
+# 设备会接受的固件，整个签名机制就形同虚设。
+#
+# 换密钥流程：重新 keygen -> 重新 pubkey 生成 ota_pubkey.h -> 重新编译并烧录固件。
+# 私钥丢了就无法再签发新固件（只能重新生成密钥对并重烧固件）。
+keys/
+*.pem
+
+# 本地凭据（真值，绝不入库）
+secrets.h
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 测试中间产物（可随时删）
+.artifacts/
+
+# 文档原始日志/截图（含 SSID/IP 等，不公开）
+esp32_ota_lab_docs/artifacts/
+
+# OS / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
