@@ -19,7 +19,14 @@ __pycache__/
 .artifacts/
 
 # 文档原始日志/截图（含 SSID/IP 等，不公开）
-esp32_ota_lab_docs/artifacts/
+esp32_ota_lab_docs/artifacts/**
+
+# 例外：仅文档引用的网页截图入库（其它 artifacts 仍忽略）
+!esp32_ota_lab_docs/artifacts/
+esp32_ota_lab_docs/artifacts/*
+!esp32_ota_lab_docs/artifacts/screenshots/
+esp32_ota_lab_docs/artifacts/screenshots/*
+!esp32_ota_lab_docs/artifacts/screenshots/*.png
 
 # OS / 编辑器
 .DS_Store
